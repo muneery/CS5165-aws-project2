@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><title>Register</title></head>
+<body>
+  <h2>Registration</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}<li>{{m}}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="/register">
+    <label>Username:</label><br>
+    <input type="text" name="username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password"><br><br>
+
+    <label>First Name:</label><br>
+    <input type="text" name="firstname"><br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="lastname"><br><br>
+
+    <label>Email:</label><br>
+    <input type="text" name="email"><br><br>
+
+    <label>Address:</label><br>
+    <input type="text" name="address"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p>Already registered? <a href="/login">Re-login</a></p>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head><title>Profile</title></head>
+<body>
+  <h2>Profile Page</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}<li>{{m}}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <h3>Stored User Details</h3>
+  <p><b>Username:</b> {{ user[0] }}</p>
+  <p><b>First Name:</b> {{ user[1] }}</p>
+  <p><b>Last Name:</b> {{ user[2] }}</p>
+  <p><b>Email:</b> {{ user[3] }}</p>
+  <p><b>Address:</b> {{ user[4] }}</p>
+
+  <hr>
+
+  <h3>Upload Limerick.txt</h3>
+  <form method="POST" action="/upload/{{ user[0] }}" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".txt">
+    <button type="submit">Upload</button>
+  </form>
+
+  {% if word_count is not none %}
+    <p><b>Word Count:</b> {{ word_count }}</p>
+  {% endif %}
+
+  {% if can_download %}
+    <a href="/download/{{ user[0] }}"><button>Download Limerick.txt</button></a>
+  {% endif %}
+
+  <p><a href="/login">Re-login</a></p>
+</body>
+</html>

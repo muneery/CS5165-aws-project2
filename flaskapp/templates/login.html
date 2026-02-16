@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><title>Re-Login</title></head>
+<body>
+  <h2>Re-Login</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for m in messages %}<li>{{m}}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="/login">
+    <label>Username:</label><br>
+    <input type="text" name="username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password"><br><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p><a href="/">Back to Register</a></p>
+</body>
+</html>
